@@ -1,0 +1,7 @@
+# Reference workflow, Python 3.12; versions for local smoke test
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+# Required only for --fetch; optional CSV workflow does not import it
+databento==0.83.0
