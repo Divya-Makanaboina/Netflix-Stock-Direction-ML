@@ -1,11 +1,7 @@
-# Contributors and attribution
+# Contributions and provenance
 
-This work originated as a team graduate coursework project (BUAN 6341 — Data Mining, The University of Texas at Dallas). It is not a solo project.
-
-**Divya Makanaboina** — team contributor.
-
-Individual work allocation has not yet been confirmed. Before publishing, specify the tasks actually performed by each contributor, agree on the attribution and naming of the other teammates, obtain all required publication permissions, and document the course/instructor acknowledgment required by the course's policy.
-
-The reference script and documentation are a later portfolio-preparation adaptation based on the course notebooks, prepared with AI assistance. They are not evidence that any particular student wrote that adaptation during class. Review, understand and independently reproduce the implementation before using it as evidence of your own skills.
-
-Do not add a permissive public license unless all relevant rights holders authorize it.
+- Academic origin: BUAN 6341 Data Mining graduate team coursework at the University of Texas at Dallas.
+- Divya Makanaboina is a participant sharing a learning portfolio; the original notebooks were collaborative. This repository does not claim sole authorship of the original group work.
+- The portfolio revision was completed through hands-on Colab edits and AI-assisted guidance, including secure secret handling, unscaled feature export, temporal splitting, fold-local scaling, a majority baseline, model tuning/evaluation and documentation cleanup.
+- The recorded results are from the revised notebooks run by the student, not a separate historical experiment. Outputs were stripped from the publication copies.
+- Confirm the course's publication policy and collaborators' permission before making the repository public. Add collaborator names/roles only with their permission; do not publish student IDs, credentials, restricted assignment material or third-party market data.

@@ -1,41 +1,44 @@
-# Recorded results and methodological review
+# Recorded Colab results
 
-## Evidence from the original notebooks
+These are aggregate model metrics from the uploaded revised notebooks (December 2026), independently checked against the saved outputs and confusion matrix totals. The revised publication notebooks clear all outputs. They have not been rerun against a newly downloaded historical Databento dataset.
 
-Project 1 recorded 1,257 initial OHLCV observations, 0 missing values, 0 duplicate rows, an expansion to 29 columns after the 18 additional engineered variables, 30 columns after price binning, and 18 after correlation filtering. Twelve of thirty columns were removed (40% of columns); this is a dimensionality reduction, not a measured performance improvement.
+## Data and split
+| Stage | Rows | Columns / predictors |
+|---|---:|---:|
+| Raw (timestamp as index) | 1,343 | 9 |
+| Raw (timestamp reset) | 1,343 | 10 |
+| After trailing features and warm-up | 1,324 | 29 |
+| Labeled | 1,323 | 24 predictors |
+| Training | 925 | 24 |
+| Validation | 197 | 24 |
+| Test | 199 | 24 |
 
-Project 2 previewed a 1,238 × 30 input and formed a 1,237 × 27 feature matrix with a one-trading-day target. It used a chronological 70/15/15 split.
+Two boundary observations are purged. The recorded labeled classes were 684 Up and 639 No Increase. The training class counts were 469/456, validation 102/95, and test 112/87 (Up/No Increase).
 
-| Split | Rows | Up | Down/unchanged |
-|---|---:|---:|---:|
-| Training | 865 | 441 | 424 |
-| Validation | 185 | 96 | 89 |
-| Test | 187 | 104 | 83 |
-| Total | 1,237 | 641 | 596 |
+## Validation
+| Model | Best 5-fold time-series CV accuracy | Accuracy | Balanced accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Majority | — | 0.5178 | 0.5000 | 0.5178 | 1.0000 | 0.6823 | 0.5000 |
+| Logistic Regression | 0.5013 | 0.5228 | 0.5143 | 0.5274 | 0.7549 | 0.6210 | 0.4924 |
+| KNN | 0.5403 | 0.5330 | 0.5364 | 0.5625 | 0.4412 | 0.4945 | 0.5463 |
+| SVM | 0.5104 | 0.5178 | 0.5206 | 0.5422 | 0.4412 | 0.4865 | 0.5193 |
 
-### Saved validation outputs
+Best settings: LR C=0.01; KNN n_neighbors=7, Manhattan, uniform; SVM RBF, C=10, gamma=scale. Positive class is Up. Validation accuracy selected KNN, not validation F1 or test metrics.
 
-| Classifier | Accuracy | Precision (Up) | Recall (Up) | F1 (Up) | Best CV accuracy |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.4757 | 0.4915 | 0.3021 | 0.3742 | 0.5075 |
-| k-Nearest Neighbors | 0.4324 | 0.4536 | 0.4583 | 0.4560 | 0.5341 |
-| SVM | — | — | — | — | — |
+| Validation model | TN | FP | FN | TP |
+|---|---:|---:|---:|---:|
+| Majority | 0 | 95 | 0 | 102 |
+| Logistic Regression | 26 | 69 | 25 | 77 |
+| KNN | 60 | 35 | 57 | 45 |
+| SVM | 57 | 38 | 57 | 45 |
 
-Logistic Regression best recorded settings: C=1, max_iter=500, solver=lbfgs. KNN: Manhattan distance, k=9, uniform weights. Saved SVM runs show a KeyboardInterrupt and a NameError for X_train. No final SVM metric, model ranking, ROC-AUC or test performance was available. The validation split's majority-class benchmark is 96/185 = 51.89% accuracy; neither recorded model reached it. This is useful evidence of the difficulty of the task, not proof of successful prediction.
+## Held-out test
+| Model | Accuracy | Balanced accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Majority | 0.5628 | 0.5000 | 0.5628 | 1.0000 | 0.7203 | 0.5000 |
+| KNN | 0.4774 | 0.4959 | 0.5571 | 0.3482 | 0.4286 | 0.5069 |
 
-Model selection and unseen-test evaluation were implemented as code in the original notebook, but saved output is absent. Avoid claiming a winning model, final test score, profitable strategy or production readiness.
+KNN test matrix: TN 56, FP 31, FN 73, TP 39; 95 of 199 correct. The majority classifier got 112 of 199 correct. KNN's validation accuracy advantage (three correct observations) did not generalize. The test accuracy deficit is 8.54 percentage points. The test ROC-AUC close to 0.50 indicates little evidence of ranking ability under this split. The high majority-class F1/recall reflects predicting Up for every observation. No statistical significance or strategy profitability is claimed.
 
-## Limitations discovered during publication review
-
-1. The first notebook's selected CSV dropped Price and other predictors, while the second notebook loaded a 30-column input with Price. Preserve raw close values for creating labels and verify exact input lineage.
-2. The original scaling, binning and correlation analysis in Project 1 were fitted across the whole historical dataset; if that data is used for modeling, this may leak future distribution information.
-3. GridSearchCV used integer cv values (five folds for Logistic Regression and KNN; three for SVM). These are not explicit forward-only time-series folds. A chronological outer split alone does not eliminate tuning leakage.
-4. Volume and provider identifiers were excluded from some scaling choices due to their unsigned dtypes; unscaled magnitudes can cause poor behavior in distance-based methods and SVM. Provider identifiers may encode artifacts rather than economically meaningful predictors.
-5. Historical sample contains a single ticker and one historical window. Corporate actions, costs, slippage and statistical significance were not assessed.
-6. Some conclusions in the original narrative report inconsistent feature totals. This documentation uses actual code outputs.
-
-## Reference workflow (new portfolio adaptation)
-
-The included script uses raw close prices to construct the future-derived label, derives predictors only from present and past observations, drops metadata identifiers, fits scaling and correlation filtering inside each training fold, uses a one-day purge at split boundaries and TimeSeriesSplit(gap=1), and runs a limited SVM grid alongside the other two models. It compares against a majority-class baseline and reports validation metrics for all candidates followed by test metrics only for the validation-selected candidate and baseline.
-
-These changes are recommendations and newly prepared reference code, not claims about the original student implementation. A synthetic-data smoke test is not a market-performance evaluation. Run the revised pipeline using authorized historical data to obtain new, defensible metrics; report those separately and do not overwrite the classroom results above.
+## Next work
+Pre-specify features, use session-aligned granular bars, assess corporate actions, and evaluate on fresh independent holdouts. No test-driven parameter changes were made in this recorded experiment.
