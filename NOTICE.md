@@ -1,12 +1,7 @@
-# Rights and publication notice
+# Publication notice
 
-This is a private publication-preparation package for a team academic project. No open-source license is granted by this file, and the rights to the original coursework or third-party market data are not asserted.
+This is an educational graduate team project and subsequent AI-assisted portfolio revision. No open-source code license is supplied because ownership and permission to license the original group coursework have not been established. All third-party rights are reserved. Keep the repository private until course rules and teammates allow public distribution.
 
-Before making the repository public:
-- Confirm course/university publication rules and obtain permission from teammates and other rights holders as applicable.
-- Agree on contributor attribution and any license for authorized code and documentation.
-- Remove or rotate every original API key, check notebooks (including outputs, metadata and saved HTML), and do not commit secrets.
-- Confirm data redistribution and derived-data rights under the applicable provider agreement. Do not upload raw or processed market data unless explicitly allowed.
-- Do not publish the original shared Colab links until their content and permissions have been reviewed.
+Databento market data is not bundled. Access and redistribution are subject to provider and exchange terms. No credentials, raw quotes, generated dataset, or trained model artifacts are included.
 
-The reference workflow is an educational research demonstration, not financial advice.
+The project is a demonstration of data-mining methodology, not an investment product or trading system. Recorded results do not support reliable stock-direction prediction.
