@@ -1,0 +1,22 @@
+# Secrets and local market data
+.env
+.env.*
+*.key
+*.pem
+*.csv
+*.parquet
+*.dbn
+*.dbn.zst
+*.zip
+*.pkl
+*.joblib
+
+data/*
+!data/README.md
+
+# Notebook and runtime artifacts
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
