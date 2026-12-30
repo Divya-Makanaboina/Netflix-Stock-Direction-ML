@@ -1,9 +1,3 @@
-# Local data (not tracked)
+# Private input data
 
-Use your authorized historical daily OHLCV CSV; no dataset is redistributed here.
-
-Required columns (case-insensitive): Date (or ts_event), Open, High, Low, Price (or Close), and Volume. Additional source columns are permitted and ignored by the reference classifier. Each record represents a daily bar; sort by timestamp.
-
-The original raw export was named NFLX_Databento.csv. The original final selected export (Netflix_Project2_Data.csv) is not suitable for this reference pipeline because its raw closing price was removed. The original modeling file Project2_Input.csv appears to be a separately prepared 30-column transformed file; use raw OHLCV instead for the revised workflow.
-
-Check your provider's license and costs before acquiring or sharing data.
+This directory intentionally contains no market-data files. Run Notebook 1 with an authorized Databento account. It creates Project2_Input.csv in its working directory. Use that private CSV in Notebook 2. Do not commit it or other downloaded/derived market data. The UTC daily bars are not exchange-session closing prices.
